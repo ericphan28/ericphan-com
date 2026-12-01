@@ -5,7 +5,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: ["/dashboard", "/api/", "/auth/", "/unlock", "/vi/file-manager", "/en/file-manager"],
     },
-    sitemap: "https://ericphan.com/sitemap.xml",
+    sitemap: "https://www.ericphan.com/sitemap.xml",
   };
 }
