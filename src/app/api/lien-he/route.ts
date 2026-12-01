@@ -3,7 +3,13 @@
 //   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
 // Thiếu biến → trả 503, form báo khách nhắn Zalo / email.
 
+import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
+
 export const runtime = "nodejs";
+
+// Node 22 thử lần lượt IPv6/IPv4 (happy eyeballs), mỗi lượt chờ 250 ms. Từ máy chủ ở VN, bắt tay TCP tới
+// api.telegram.org mất ~370 ms → mọi lượt hết giờ, fetch báo ETIMEDOUT (đo 1/12/2026). Nâng lên 2 giây.
+setDefaultAutoSelectFamilyAttemptTimeout(2000);
 
 const LIMITS = { name: 100, org: 150, reach: 120, need: 80, message: 3000 } as const;
 
